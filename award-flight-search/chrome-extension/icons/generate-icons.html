@@ -1,0 +1,25 @@
+<!--
+  Open this file in a browser, right-click each canvas, and "Save image as" to generate icons.
+  Or use the Playwright script below to auto-generate them.
+-->
+<canvas id="c16" width="16" height="16"></canvas>
+<canvas id="c48" width="48" height="48"></canvas>
+<canvas id="c128" width="128" height="128"></canvas>
+<script>
+function drawIcon(canvas) {
+  const ctx = canvas.getContext('2d');
+  const s = canvas.width;
+  // Background
+  ctx.fillStyle = '#1e3a5f';
+  ctx.beginPath();
+  ctx.roundRect(0, 0, s, s, s * 0.15);
+  ctx.fill();
+  // Plane icon
+  ctx.fillStyle = 'white';
+  ctx.font = `${s * 0.6}px sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('✈', s/2, s/2);
+}
+['c16','c48','c128'].forEach(id => drawIcon(document.getElementById(id)));
+</script>

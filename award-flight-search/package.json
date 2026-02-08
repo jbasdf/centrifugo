@@ -1,0 +1,25 @@
+{
+  "name": "award-flight-search",
+  "version": "1.0.0",
+  "description": "Automated award flight search across airline loyalty programs",
+  "type": "module",
+  "scripts": {
+    "search": "tsx src/index.ts",
+    "search:united": "tsx src/index.ts --program united",
+    "search:alaska": "tsx src/index.ts --program alaska",
+    "search:ba": "tsx src/index.ts --program ba",
+    "search:flyingblue": "tsx src/index.ts --program flyingblue",
+    "search:aeroplan": "tsx src/index.ts --program aeroplan",
+    "install-browsers": "npx playwright install chromium"
+  },
+  "dependencies": {
+    "playwright": "^1.49.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "yargs": "^17.7.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/yargs": "^17.0.33"
+  }
+}

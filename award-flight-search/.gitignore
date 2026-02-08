@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.browser-profiles/
+results/*.json
+results/*.csv
+results/screenshots/
+*.png
+!chrome-extension/icons/*.png

@@ -1,0 +1,58 @@
+{
+  "manifest_version": 3,
+  "name": "Award Flight Tracker",
+  "version": "1.0.0",
+  "description": "Collect and compare award flight pricing across airline loyalty programs",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://www.united.com/*",
+    "https://www.alaskaair.com/*",
+    "https://www.britishairways.com/*",
+    "https://www.airfrance.us/*",
+    "https://www.airfrance.com/*",
+    "https://www.klm.com/*",
+    "https://www.aircanada.com/*"
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.united.com/*"],
+      "js": ["content/united.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://www.alaskaair.com/*"],
+      "js": ["content/alaska.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://www.britishairways.com/*"],
+      "js": ["content/ba.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://www.airfrance.us/*", "https://www.airfrance.com/*", "https://www.klm.com/*"],
+      "js": ["content/flyingblue.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://www.aircanada.com/*"],
+      "js": ["content/aeroplan.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}

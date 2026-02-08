@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 420px;
+      max-height: 580px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13px;
+      color: #1a1a1a;
+      background: #f8f9fa;
+      overflow-y: auto;
+    }
+    .header {
+      background: linear-gradient(135deg, #1e3a5f 0%, #2d5f8a 100%);
+      color: white;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .header h1 { font-size: 15px; font-weight: 600; }
+    .header .badge {
+      background: #4CAF50;
+      color: white;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 12px;
+    }
+
+    .tabs {
+      display: flex;
+      background: white;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    .tab {
+      flex: 1;
+      padding: 10px;
+      text-align: center;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      font-size: 12px;
+      font-weight: 500;
+      color: #666;
+      transition: all 0.2s;
+    }
+    .tab.active {
+      color: #1e3a5f;
+      border-bottom-color: #1e3a5f;
+    }
+    .tab:hover { background: #f0f0f0; }
+
+    .panel { display: none; padding: 12px; }
+    .panel.active { display: block; }
+
+    /* Search Config Panel */
+    .form-group { margin-bottom: 10px; }
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 4px;
+      font-size: 12px;
+      color: #555;
+    }
+    input, select {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+    .checkbox-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .checkbox-group label {
+      font-weight: normal;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    button {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+    .btn-primary {
+      background: #1e3a5f;
+      color: white;
+      width: 100%;
+      margin-top: 8px;
+    }
+    .btn-primary:hover { background: #2d5f8a; }
+    .btn-secondary {
+      background: #e0e0e0;
+      color: #333;
+    }
+    .btn-secondary:hover { background: #d0d0d0; }
+    .btn-danger {
+      background: #f44336;
+      color: white;
+    }
+    .btn-danger:hover { background: #d32f2f; }
+    .btn-small { padding: 5px 10px; font-size: 11px; }
+
+    /* Collect Panel */
+    .collect-status {
+      padding: 12px;
+      background: white;
+      border-radius: 6px;
+      border: 1px solid #e0e0e0;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .collect-status .count {
+      font-size: 28px;
+      font-weight: 700;
+      color: #1e3a5f;
+    }
+    .collect-status .label { color: #666; font-size: 12px; }
+
+    #collectBtn {
+      background: #4CAF50;
+      color: white;
+      width: 100%;
+      padding: 10px;
+      font-size: 14px;
+    }
+    #collectBtn:hover { background: #43A047; }
+
+    /* Results Panel */
+    .result-card {
+      background: white;
+      border: 1px solid #e0e0e0;
+      border-radius: 6px;
+      padding: 10px;
+      margin-bottom: 8px;
+    }
+    .result-card .route {
+      font-weight: 600;
+      font-size: 14px;
+      color: #1e3a5f;
+    }
+    .result-card .miles {
+      font-weight: 700;
+      font-size: 16px;
+      color: #E65100;
+    }
+    .result-card .details {
+      font-size: 11px;
+      color: #666;
+      margin-top: 4px;
+    }
+    .result-card .program-badge {
+      display: inline-block;
+      background: #e3f2fd;
+      color: #1565C0;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    .actions-bar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .actions-bar button { flex: 1; }
+
+    .empty-state {
+      text-align: center;
+      padding: 30px;
+      color: #999;
+    }
+
+    .sort-bar {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 8px;
+      align-items: center;
+    }
+    .sort-bar span { font-size: 11px; color: #666; }
+    .sort-btn {
+      padding: 3px 8px;
+      font-size: 11px;
+      background: #f0f0f0;
+      border: 1px solid #ddd;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+    .sort-btn.active { background: #1e3a5f; color: white; border-color: #1e3a5f; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Award Flight Tracker</h1>
+    <span class="badge" id="totalBadge">0</span>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" data-panel="search">Search</div>
+    <div class="tab" data-panel="collect">Collect</div>
+    <div class="tab" data-panel="results">Results</div>
+  </div>
+
+  <!-- Search Config Panel -->
+  <div id="search" class="panel active">
+    <div class="form-group">
+      <label>Destination</label>
+      <input type="text" id="destination" value="FCO" placeholder="IATA code">
+    </div>
+    <div class="form-group">
+      <label>Date</label>
+      <input type="date" id="searchDate" value="2026-05-15">
+    </div>
+    <div class="form-group">
+      <label>Cabin</label>
+      <select id="cabin">
+        <option value="economy">Economy</option>
+        <option value="premium_economy">Premium Economy</option>
+        <option value="business">Business</option>
+        <option value="first">First</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Hub Cities (from SLC)</label>
+      <div class="checkbox-group" id="hubCheckboxes">
+        <label><input type="checkbox" value="SEA" checked> SEA</label>
+        <label><input type="checkbox" value="IAH" checked> IAH</label>
+        <label><input type="checkbox" value="DEN" checked> DEN</label>
+        <label><input type="checkbox" value="ORD" checked> ORD</label>
+        <label><input type="checkbox" value="JFK" checked> JFK</label>
+        <label><input type="checkbox" value="EWR" checked> EWR</label>
+      </div>
+    </div>
+    <button class="btn-primary" id="openTabsBtn">Open Search Tabs</button>
+    <p style="font-size:11px; color:#888; margin-top:6px; text-align:center;">
+      Opens airline search pages for each hub. Log in if needed, then use the Collect tab.
+    </p>
+  </div>
+
+  <!-- Collect Panel -->
+  <div id="collect" class="panel">
+    <div class="collect-status">
+      <div class="count" id="collectCount">0</div>
+      <div class="label">flights collected this session</div>
+    </div>
+    <button id="collectBtn">Collect from Current Tab</button>
+    <p style="font-size:11px; color:#888; margin-top:8px; text-align:center;">
+      Browse to an airline award search results page, then click Collect to parse and save the flights shown.
+    </p>
+  </div>
+
+  <!-- Results Panel -->
+  <div id="results" class="panel">
+    <div class="actions-bar">
+      <button class="btn-secondary btn-small" id="exportJsonBtn">Export JSON</button>
+      <button class="btn-secondary btn-small" id="exportCsvBtn">Export CSV</button>
+      <button class="btn-danger btn-small" id="clearBtn">Clear All</button>
+    </div>
+    <div class="sort-bar">
+      <span>Sort:</span>
+      <button class="sort-btn active" data-sort="miles">Miles</button>
+      <button class="sort-btn" data-sort="date">Date</button>
+      <button class="sort-btn" data-sort="program">Program</button>
+    </div>
+    <div id="resultsList"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
